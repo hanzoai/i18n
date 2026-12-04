@@ -1,0 +1,769 @@
+[
+ {
+  "code": "fa",
+  "englishName": "Persian",
+  "name": "فارسی",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Naskh Arabic or Vazirmatn",
+  "notes": "RTL. Persian needs ZWNJ (U+200C) inside words such as می‌شود; never strip it. Digits stay as written.",
+  "prompt": "Use standard Iranian Persian UI conventions; write the zero-width non-joiner (U+200C) where Persian orthography needs it.",
+  "spotChrF": 88.9
+ },
+ {
+  "code": "fa-AF",
+  "englishName": "Dari (Afghanistan)",
+  "name": "دری",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Naskh Arabic",
+  "notes": "RTL. Same script as fa; vocabulary differs (کمپیوتر, not رایانه).",
+  "prompt": "Write Dari as used in Afghanistan, not Iranian Persian: Afghan vocabulary and spelling (for example کمپیوتر).",
+  "spotChrF": 90.2,
+  "probeChrF": {
+   "halogen": 90.5,
+   "madlad": 65.4
+  }
+ },
+ {
+  "code": "he",
+  "englishName": "Hebrew",
+  "name": "עברית",
+  "script": "Hebr",
+  "dir": "rtl",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Hebrew",
+  "notes": "RTL. No vowel points (niqqud) in UI copy.",
+  "prompt": "Use modern Hebrew without niqqud.",
+  "spotChrF": 88.4
+ },
+ {
+  "code": "ur",
+  "englishName": "Urdu",
+  "name": "اردو",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Nastaliq Urdu for reading text, Noto Naskh Arabic for dense UI",
+  "notes": "RTL. Nastaliq is tall and slanted: line-height >= 2.2, no letter-spacing, avoid truncating labels to one line; Naskh is the compact fallback.",
+  "prompt": "Use standard Urdu (Pakistan) in Urdu script, not Hindi.",
+  "spotChrF": 80.8
+ },
+ {
+  "code": "ps",
+  "englishName": "Pashto",
+  "name": "پښتو",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Pashto letters (ټ ډ ړ ږ ښ ګ ڼ ې ۍ) need full Arabic-script coverage.",
+  "prompt": "Write Pashto in Pashto script, not Persian or Urdu.",
+  "spotChrF": 86.3,
+  "probeChrF": {
+   "halogen": 80.7,
+   "madlad": 62.0
+  }
+ },
+ {
+  "code": "ckb",
+  "englishName": "Central Kurdish (Sorani)",
+  "name": "کوردیی ناوەندی",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Sorani letters (ڕ ڵ ێ ۆ ە) need full Arabic-script coverage.",
+  "prompt": "Write Central Kurdish (Sorani) in Sorani Arabic script, not Persian or Arabic.",
+  "spotChrF": 73.3,
+  "probeChrF": {
+   "halogen": 58.8,
+   "madlad": 52.9
+  }
+ },
+ {
+  "code": "sd",
+  "englishName": "Sindhi",
+  "name": "سنڌي",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Many dotted letters (ڄ ڃ ڇ ڊ ڌ ڍ ڏ ڙ ڦ ڪ ڳ ڱ ڻ): keep font size >= 15px.",
+  "prompt": "Write Sindhi in the Perso-Arabic Sindhi script, not Urdu.",
+  "spotChrF": 89.8,
+  "probeChrF": {
+   "halogen": 82.1,
+   "madlad": 63.8
+  }
+ },
+ {
+  "code": "ug",
+  "englishName": "Uyghur",
+  "name": "ئۇيغۇرچە",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Uyghur writes every vowel (ئا ئە ئو ئۇ ئۆ ئۈ ئې ئى).",
+  "prompt": "Write Uyghur in the Uyghur Arabic script, with every vowel written.",
+  "spotChrF": 78.5,
+  "probeChrF": {
+   "halogen": 79.6,
+   "madlad": 54.6
+  }
+ },
+ {
+  "code": "ku",
+  "englishName": "Kurdish (Kurmanji)",
+  "name": "kurdî (kurmancî)",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin (ç ê î ş û).",
+  "prompt": "Write Northern Kurdish (Kurmanji) in the Latin alphabet, not Sorani or Turkish.",
+  "spotChrF": 80.7,
+  "probeChrF": {
+   "halogen": 76.7,
+   "madlad": 65.4
+  }
+ },
+ {
+  "code": "az",
+  "englishName": "Azerbaijani",
+  "name": "azərbaycan",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin (ə ğ ı ö ş ü ç).",
+  "prompt": "Write North Azerbaijani in the Latin alphabet, not Turkish.",
+  "spotChrF": 84.4,
+  "probeChrF": {
+   "halogen": 77.3,
+   "madlad": 70.2
+  }
+ },
+ {
+  "code": "hy",
+  "englishName": "Armenian",
+  "name": "հայերեն",
+  "script": "Armn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Armenian",
+  "notes": "Eastern Armenian; Armenian punctuation (։ ՝).",
+  "prompt": "Write Eastern Armenian in Armenian script.",
+  "spotChrF": 79.4,
+  "probeChrF": {
+   "halogen": 71.7,
+   "madlad": 59.4
+  }
+ },
+ {
+  "code": "ka",
+  "englishName": "Georgian",
+  "name": "ქართული",
+  "script": "Geor",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Georgian",
+  "notes": "No letter case: text-transform uppercase must not be applied (Mtavruli). Long words overflow narrow buttons.",
+  "prompt": "Write Georgian in Mkhedruli script.",
+  "spotChrF": 71.7,
+  "probeChrF": {
+   "halogen": 79.5,
+   "madlad": 66.9
+  }
+ },
+ {
+  "code": "ti",
+  "englishName": "Tigrinya",
+  "name": "ትግርኛ",
+  "script": "Ethi",
+  "dir": "ltr",
+  "tier": "skip",
+  "model": null,
+  "font": "Noto Sans Ethiopic",
+  "notes": "Skipped: halogen mistranslates basic actions (Install the Hanzo CLI became Skip Hanzo CLI) and MADLAD-400 3B hallucinates (winter 2010); unsafe for buttons. Ethiopic word space (፡) not used in UI; line-height >= 1.6.",
+  "prompt": "Write Tigrinya in Ethiopic (Ge'ez) script, not Amharic.",
+  "probeChrF": {
+   "halogen": 66.1,
+   "madlad": 26.1
+  }
+ },
+ {
+  "code": "om",
+  "englishName": "Oromo",
+  "name": "Oromoo",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin (Qubee orthography).",
+  "prompt": "Write Afaan Oromoo in the Qubee Latin alphabet.",
+  "spotChrF": 56.6,
+  "probeChrF": {
+   "halogen": 61.3,
+   "madlad": 28.6
+  }
+ },
+ {
+  "code": "so",
+  "englishName": "Somali",
+  "name": "Soomaali",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Write Somali in the standard Latin orthography.",
+  "spotChrF": 36.7,
+  "probeChrF": {
+   "halogen": 66.7,
+   "madlad": 49.1
+  }
+ },
+ {
+  "code": "ar-EG",
+  "englishName": "Arabic (Egypt)",
+  "name": "العربية (مصر)",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "ready",
+  "model": "jais3-ar",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Formal register; differs from ar only in vocabulary.",
+  "prompt": "Write Arabic UI copy for users in Egypt: keep the register formal and neutral (Modern Standard Arabic grammar); use Egyptian vocabulary only where the usual UI term differs there (for example common Egyptian terms for mobile phone or account settings); never slang, dialect grammar or colloquial spelling.",
+  "spotChrF": 72.3
+ },
+ {
+  "code": "ar-SA",
+  "englishName": "Arabic (Saudi Arabia, Gulf)",
+  "name": "العربية (المملكة العربية السعودية)",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "ready",
+  "model": "jais3-ar",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Formal register; Gulf vocabulary only where it differs.",
+  "prompt": "Write Arabic UI copy for users in Saudi Arabia and the Gulf: keep the register formal and neutral (Modern Standard Arabic grammar); use Gulf vocabulary only where the usual UI term differs there (for example Gulf terms for mobile phone or payment); never slang, dialect grammar or colloquial spelling.",
+  "spotChrF": 71.3
+ },
+ {
+  "code": "ar-MA",
+  "englishName": "Arabic (Morocco, Maghreb)",
+  "name": "العربية (المغرب)",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "review",
+  "model": "jais3-ar",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Maghreb UIs are often French or MSA; Western digits.",
+  "prompt": "Write Arabic UI copy for users in Morocco and the Maghreb: keep the register formal and neutral (Modern Standard Arabic grammar); use Maghrebi vocabulary only where the usual UI term differs there (for example Maghrebi technical terms); never slang, dialect grammar or colloquial spelling.",
+  "spotChrF": 71.0
+ },
+ {
+  "code": "ar-LB",
+  "englishName": "Arabic (Lebanon, Levant)",
+  "name": "العربية (لبنان)",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "ready",
+  "model": "jais3-ar",
+  "font": "Noto Naskh Arabic (UI Naskh, not Nastaliq); Arabic-script line-height >= 1.6; keep ZWNJ (U+200C) and ZWJ intact",
+  "notes": "RTL. Formal register; Levantine vocabulary only where it differs.",
+  "prompt": "Write Arabic UI copy for users in Lebanon and the Levant: keep the register formal and neutral (Modern Standard Arabic grammar); use Levantine vocabulary only where the usual UI term differs there (for example Levantine terms for mobile phone); never slang, dialect grammar or colloquial spelling.",
+  "spotChrF": 64.4
+ },
+ {
+  "code": "zh-HK",
+  "englishName": "Chinese (Traditional, Hong Kong)",
+  "name": "中文（香港）",
+  "script": "Hant",
+  "dir": "ltr",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans HK",
+  "notes": "Traditional characters with Hong Kong terms (軟件, 數據, 網絡, 用戶), not Taiwan terms (軟體, 資料, 網路, 使用者).",
+  "prompt": "Use Traditional Chinese characters with Hong Kong written-Chinese terminology (軟件, 數據, 網絡, 程式, 用戶); never Simplified characters, never colloquial Cantonese.",
+  "spotChrF": 84.2
+ },
+ {
+  "code": "ms",
+  "englishName": "Malay",
+  "name": "Melayu",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin (Rumi).",
+  "prompt": "Use Standard Malay (Malaysia), not Indonesian.",
+  "spotChrF": 84.4
+ },
+ {
+  "code": "my",
+  "englishName": "Burmese",
+  "name": "မြန်မာ",
+  "script": "Mymr",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "madlad400-3b-mt",
+  "font": "Noto Sans Myanmar",
+  "notes": "Generated with MADLAD-400 3B (CTranslate2 int8): it beat halogen on the Burmese probe (chrF 65 vs 39; halogen turned Start from a template into Start from an introduction). Unicode only (never Zawgyi). Stacked glyphs: line-height >= 1.8. No spaces between words: line breaking needs the browser ICU dictionary (word-break: normal, not break-all).",
+  "prompt": "Write Burmese in Unicode Myanmar script (never Zawgyi encoding).",
+  "spotChrF": 81.2,
+  "probeChrF": {
+   "halogen": 38.5,
+   "madlad": 65.2
+  }
+ },
+ {
+  "code": "km",
+  "englishName": "Khmer",
+  "name": "ខ្មែរ",
+  "script": "Khmr",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Khmer",
+  "notes": "Subscript consonants: line-height >= 1.8. No spaces between words: ICU dictionary line breaking.",
+  "prompt": "Write Khmer in Khmer script.",
+  "spotChrF": 59.9,
+  "probeChrF": {
+   "halogen": 63.9,
+   "madlad": 69.2
+  }
+ },
+ {
+  "code": "lo",
+  "englishName": "Lao",
+  "name": "ລາວ",
+  "script": "Laoo",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Lao",
+  "notes": "Stacked tone marks: line-height >= 1.7. No spaces between words: ICU dictionary line breaking.",
+  "prompt": "Write Lao in Lao script, not Thai.",
+  "spotChrF": 77.8,
+  "probeChrF": {
+   "halogen": 64.9,
+   "madlad": 51.0
+  }
+ },
+ {
+  "code": "ne",
+  "englishName": "Nepali",
+  "name": "नेपाली",
+  "script": "Deva",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Devanagari",
+  "notes": "Devanagari: line-height >= 1.6.",
+  "prompt": "Write Nepali in Devanagari, not Hindi.",
+  "spotChrF": 87.9,
+  "probeChrF": {
+   "halogen": 81.9,
+   "madlad": 73.6
+  }
+ },
+ {
+  "code": "si",
+  "englishName": "Sinhala",
+  "name": "සිංහල",
+  "script": "Sinh",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Sinhala",
+  "notes": "Tall vowel signs: line-height >= 1.7.",
+  "prompt": "Write Sinhala in Sinhala script.",
+  "spotChrF": 80.1,
+  "probeChrF": {
+   "halogen": 76.9,
+   "madlad": 69.1
+  }
+ },
+ {
+  "code": "pa",
+  "englishName": "Punjabi (Gurmukhi)",
+  "name": "ਪੰਜਾਬੀ",
+  "script": "Guru",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Gurmukhi",
+  "notes": "Gurmukhi: line-height >= 1.6.",
+  "prompt": "Write Punjabi in Gurmukhi script, not Hindi.",
+  "spotChrF": 76.7,
+  "probeChrF": {
+   "halogen": 77.9,
+   "madlad": 70.2
+  }
+ },
+ {
+  "code": "pa-PK",
+  "englishName": "Punjabi (Shahmukhi, Pakistan)",
+  "name": "پنجابی",
+  "script": "Arab",
+  "dir": "rtl",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Nastaliq Urdu or Noto Naskh Arabic",
+  "notes": "RTL. Canonical tag pa-Arab-PK; Nastaliq needs line-height >= 2.2.",
+  "prompt": "Write Punjabi in Shahmukhi (Perso-Arabic) script as used in Pakistan, not Urdu.",
+  "spotChrF": 79.7,
+  "probeChrF": {
+   "halogen": 82.2,
+   "madlad": 70.2
+  }
+ },
+ {
+  "code": "or",
+  "englishName": "Odia",
+  "name": "ଓଡ଼ିଆ",
+  "script": "Orya",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Oriya",
+  "notes": "Tall conjuncts: line-height >= 1.7.",
+  "prompt": "Write Odia in Odia script.",
+  "spotChrF": 89.3,
+  "probeChrF": {
+   "halogen": 82.6,
+   "madlad": 65.8
+  }
+ },
+ {
+  "code": "as",
+  "englishName": "Assamese",
+  "name": "অসমীয়া",
+  "script": "Beng",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans Bengali",
+  "notes": "Bengali-Assamese script with ৰ and ৱ.",
+  "prompt": "Write Assamese (with ৰ and ৱ), not Bengali.",
+  "spotChrF": 85.1,
+  "probeChrF": {
+   "halogen": 76.3,
+   "madlad": 72.7
+  }
+ },
+ {
+  "code": "mn",
+  "englishName": "Mongolian",
+  "name": "монгол",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Cyrillic (ө ү); traditional vertical script not used.",
+  "prompt": "Write Mongolian in Cyrillic script.",
+  "spotChrF": 60.9,
+  "probeChrF": {
+   "halogen": 71.3,
+   "madlad": 39.1
+  }
+ },
+ {
+  "code": "kk",
+  "englishName": "Kazakh",
+  "name": "қазақ тілі",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Cyrillic (ә ғ қ ң ө ұ ү һ і).",
+  "prompt": "Write Kazakh in Cyrillic script, not Russian.",
+  "spotChrF": 79.9,
+  "probeChrF": {
+   "halogen": 75.5,
+   "madlad": 66.6
+  }
+ },
+ {
+  "code": "uz",
+  "englishName": "Uzbek",
+  "name": "oʻzbek",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin; oʻ and gʻ use U+02BB.",
+  "prompt": "Write Uzbek in the Latin alphabet (oʻ, gʻ with U+02BB), not Cyrillic.",
+  "spotChrF": 81.7,
+  "probeChrF": {
+   "halogen": 68.0,
+   "madlad": 64.6
+  }
+ },
+ {
+  "code": "ky",
+  "englishName": "Kyrgyz",
+  "name": "кыргызча",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Cyrillic (ң ө ү).",
+  "prompt": "Write Kyrgyz in Cyrillic script, not Kazakh or Russian.",
+  "spotChrF": 85.3,
+  "probeChrF": {
+   "halogen": 72.0,
+   "madlad": 67.2
+  }
+ },
+ {
+  "code": "tg",
+  "englishName": "Tajik",
+  "name": "тоҷикӣ",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Cyrillic (ғ ӣ қ ӯ ҳ ҷ).",
+  "prompt": "Write Tajik in Cyrillic script, not Persian script.",
+  "spotChrF": 82.0,
+  "probeChrF": {
+   "halogen": 75.4,
+   "madlad": 69.7
+  }
+ },
+ {
+  "code": "tk",
+  "englishName": "Turkmen",
+  "name": "türkmen dili",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin (ä ç ž ň ö ş ü ý).",
+  "prompt": "Write Turkmen in the Latin alphabet, not Turkish.",
+  "spotChrF": 78.9,
+  "probeChrF": {
+   "halogen": 74.3,
+   "madlad": 50.4
+  }
+ },
+ {
+  "code": "jv",
+  "englishName": "Javanese",
+  "name": "Jawa",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Write Javanese in the Latin alphabet (ngoko-krama neutral polite register), not Indonesian.",
+  "spotChrF": 86.6,
+  "probeChrF": {
+   "halogen": 70.8,
+   "madlad": 57.7
+  }
+ },
+ {
+  "code": "su",
+  "englishName": "Sundanese",
+  "name": "Basa Sunda",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Write Sundanese in the Latin alphabet, not Indonesian.",
+  "spotChrF": 78.0,
+  "probeChrF": {
+   "halogen": 71.0,
+   "madlad": 53.9
+  }
+ },
+ {
+  "code": "ceb",
+  "englishName": "Cebuano",
+  "name": "Cebuano",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Write Cebuano (Bisaya), not Tagalog.",
+  "spotChrF": 90.2,
+  "probeChrF": {
+   "halogen": 76.9,
+   "madlad": 53.6
+  }
+ },
+ {
+  "code": "es-MX",
+  "englishName": "Spanish (Mexico)",
+  "name": "español (México)",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Use Mexican Spanish (tú, computadora, celular), not the Spanish of Spain.",
+  "spotChrF": 97.2
+ },
+ {
+  "code": "es-AR",
+  "englishName": "Spanish (Argentina)",
+  "name": "español (Argentina)",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin; voseo.",
+  "prompt": "Use Rioplatense Spanish as in Argentine software: voseo (vos tenés, elegí), computadora, celular.",
+  "spotChrF": 100.0
+ },
+ {
+  "code": "pt-PT",
+  "englishName": "Portuguese (Portugal)",
+  "name": "português (Portugal)",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Use European Portuguese (ecrã, utilizador, ficheiro, telemóvel), not Brazilian Portuguese.",
+  "spotChrF": 97.3
+ },
+ {
+  "code": "fr-CA",
+  "englishName": "French (Canada)",
+  "name": "français (Canada)",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "ready",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Use Canadian French as in Quebec software (courriel, clavarder, magasiner), not the French of France.",
+  "spotChrF": 97.2
+ },
+ {
+  "code": "qu",
+  "englishName": "Quechua",
+  "name": "Runasimi",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "skip",
+  "model": null,
+  "font": "Noto Sans",
+  "notes": "Skipped: halogen writes Quechua mixed with Spanish words (Cuenta hinaspa organizacion) and MADLAD-400 3B answers in Spanish; needs a human translator. Latin (Southern Quechua orthography).",
+  "prompt": "Write Southern Quechua (Cusco-Collao standard orthography).",
+  "probeChrF": {
+   "halogen": 62.8,
+   "madlad": 67.5
+  }
+ },
+ {
+  "code": "gn",
+  "englishName": "Guarani",
+  "name": "avañe’ẽ",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "skip",
+  "model": null,
+  "font": "Noto Sans",
+  "notes": "Skipped: halogen output mixes Spanish and garbled verbs (Einstall Hanzo CLI) and MADLAD-400 3B writes Jopara with Spanish nouns; needs a human translator. Latin with nasal vowels (ã ẽ ĩ õ ũ ỹ) and puso (’).",
+  "prompt": "Write Paraguayan Guarani with standard orthography (nasal vowels and puso).",
+  "probeChrF": {
+   "halogen": 52.3,
+   "madlad": 54.0
+  }
+ },
+ {
+  "code": "ay",
+  "englishName": "Aymara",
+  "name": "Aymar aru",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "skip",
+  "model": null,
+  "font": "Noto Sans",
+  "notes": "Skipped: halogen keeps Spanish nouns and mistranslates actions (Install became Display); MADLAD-400 3B answers in Spanish; needs a human translator. Latin.",
+  "prompt": "Write Aymara in the official Latin alphabet.",
+  "probeChrF": {
+   "halogen": 55.7,
+   "madlad": 54.3
+  }
+ },
+ {
+  "code": "ht",
+  "englishName": "Haitian Creole",
+  "name": "Kreyòl ayisyen",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "review",
+  "model": "halogen-qwen3.8-flash-next",
+  "font": "Noto Sans",
+  "notes": "Latin.",
+  "prompt": "Write Haitian Creole (Kreyòl), not French.",
+  "spotChrF": 77.8,
+  "probeChrF": {
+   "halogen": 72.0,
+   "madlad": 70.9
+  }
+ },
+ {
+  "code": "bo",
+  "englishName": "Tibetan",
+  "name": "བོད་སྐད་",
+  "script": "Tibt",
+  "dir": "ltr",
+  "tier": "skip",
+  "model": null,
+  "font": "Noto Serif Tibetan",
+  "notes": "Neither halogen nor MADLAD-400 3B produces usable Tibetan UI copy, and tsheg line breaking is uneven across browsers. Stacked consonants need line-height >= 2; line breaks fall after tsheg (་), which browsers handle unevenly.",
+  "prompt": null
+ },
+ {
+  "code": "dv",
+  "englishName": "Dhivehi",
+  "name": "ދިވެހިބަސް",
+  "script": "Thaa",
+  "dir": "rtl",
+  "tier": "skip",
+  "model": null,
+  "font": "Noto Sans Thaana",
+  "notes": "Too little model support for Dhivehi to produce interface copy worth a native review. RTL Thaana with vowel diacritics on every consonant.",
+  "prompt": null
+ }
+]

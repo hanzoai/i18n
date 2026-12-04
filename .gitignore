@@ -1,4 +1,4 @@
-dist/
-*.tgz
-*.tmp
 node_modules/
+*.tgz
+catalogs/*.tmp
+test-results/

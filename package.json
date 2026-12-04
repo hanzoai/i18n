@@ -1,17 +1,43 @@
 {
-  "name": "hanzoai-i18n",
+  "name": "@hanzo/i18n",
   "version": "0.1.0",
-  "private": true,
-  "description": "One package, @hanzo/i18n (pkgs/core), and the CLIs that fill and gate translations (tools/).",
-  "license": "BSD-3-Clause",
-  "packageManager": "pnpm@9.15.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Shared Hanzo locale registry, React bindings and offline model translation pipeline",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./react": {
+      "types": "./src/react.d.ts",
+      "default": "./src/react.js"
+    },
+    "./rtl.css": "./src/rtl.css"
+  },
+  "files": [
+    "src",
+    "catalogs",
+    "README.md",
+    "models.json"
+  ],
   "scripts": {
-    "build": "pnpm -r run build",
-    "test": "pnpm --filter @hanzo/i18n run build && pnpm -r run test",
-    "typecheck": "pnpm --filter @hanzo/i18n run build && pnpm -r run typecheck"
+    "test": "node --test test/*.test.mjs",
+    "translate": "node scripts/translate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test:browser": "node test/browser.cjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hanzoai/i18n.git"
   },
   "devDependencies": {
-    "tsgo": "npm:typescript@7.0.2",
-    "typescript": "6.0.3"
+    "@playwright/test": "^1.63.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   }
 }

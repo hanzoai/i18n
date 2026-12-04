@@ -1,0 +1,19 @@
+{
+  "arabic": {
+    "family": "Jais 3",
+    "alias": "jais3-ar",
+    "upstream": "inception42/Jais-3-32B",
+    "weights": "IFM/Jais-3-32B-GGUF",
+    "revision": "7f88bd89cbf83ccce89d07776ad11f7bd62cc83b",
+    "file": "Jais-3-32B-Q4_K_M.gguf",
+    "license": "Apache-2.0",
+    "runtime": "llama.cpp with K2 Horizon support (PR 29535), --jinja",
+    "status": "serving verified 2026-10-21: llama.cpp jais3-runtime, scripts/serve-ar.sh, reasoning_effort low; Arabic smoke test kept placeholders and Latin product names"
+  },
+  "translation": {
+    "model": "halogen-qwen3.8-flash-next",
+    "environment": "evo",
+    "baseUrlEnvironment": "TRANSLATION_BASE_URL",
+    "apiKeyEnvironment": "TRANSLATION_API_KEY"
+  }
+}
