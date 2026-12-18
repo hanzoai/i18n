@@ -10,8 +10,15 @@
  */
 export type Piece = string | { name: string }
 
+const hasOwnProp = Object.prototype.hasOwnProperty
+
+/** Own-key check compatible with pre-ES2022 browsers (Safari < 15.4, Chrome < 93). */
+export function hasOwn(obj: object, key: PropertyKey): boolean {
+  return hasOwnProp.call(obj, key)
+}
+
 export function pieces(messages: Readonly<Record<string, string>>, source: string): Piece[] {
-  const text = Object.hasOwn(messages, source) ? messages[source] : source
+  const text = hasOwn(messages, source) ? messages[source] : source
   const spaced = (source.match(/^\s*/)?.[0] ?? '') + text.trim() + (source.match(/\s*$/)?.[0] ?? '')
   const out: Piece[] = []
   let at = 0
@@ -39,7 +46,7 @@ export function translate(
 ): string {
   return pieces(messages, source)
     .map((piece) =>
-      typeof piece === 'string' ? piece : Object.hasOwn(values, piece.name) ? String(values[piece.name]) : `{${piece.name}}`,
+      typeof piece === 'string' ? piece : hasOwn(values, piece.name) ? String(values[piece.name]) : `{${piece.name}}`,
     )
     .join('')
 }

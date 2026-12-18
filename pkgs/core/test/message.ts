@@ -52,3 +52,22 @@ test('t with text arguments is a string; with an element it is one sentence hold
     '<p>By continuing, you agree to the <a href="/terms">Terms</a>.</p>',
   )
 })
+
+test('pieces, translate, and React t work when Object.hasOwn is unavailable (Safari < 15.4 / Chrome < 93)', () => {
+  const desc = Object.getOwnPropertyDescriptor(Object, 'hasOwn')
+  try {
+    // @ts-expect-error simulating older browser runtime without ES2022 Object.hasOwn
+    delete Object.hasOwn
+    assert.equal(typeof Object.hasOwn, 'undefined')
+    assert.deepEqual(pieces({ Pricing: 'Preise' }, 'Pricing'), ['Preise'])
+    assert.deepEqual(pieces({}, 'constructor'), ['constructor'])
+    assert.equal(translate({}, '{n} of {total}', { n: 2, total: 5 }), '2 of 5')
+    assert.equal(translate({}, '{toString}', {}), '{toString}')
+    assert.equal(
+      said('Read {doc}.', { doc: createElement('a', { href: '/docs' }, 'Docs') }),
+      '<p>Read <a href="/docs">Docs</a>.</p>',
+    )
+  } finally {
+    if (desc) Object.defineProperty(Object, 'hasOwn', desc)
+  }
+})

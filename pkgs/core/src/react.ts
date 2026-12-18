@@ -19,7 +19,7 @@ import { faces } from './faces.ts'
 import { format, type Format } from './format.ts'
 import type { Catalog } from './loaders.ts'
 import { DEFAULT_LOCALE, OFFERED, locales } from './locales.ts'
-import { PAINTED, isolate, pieces, preferenceKey, translate } from './message.ts'
+import { PAINTED, hasOwn, isolate, pieces, preferenceKey, translate } from './message.ts'
 import { direction, resolve } from './resolve.ts'
 
 export type { Account } from './account.ts'
@@ -313,7 +313,7 @@ function say(messages: Readonly<Record<string, string>>, rtl: boolean): Say {
       if (typeof piece === 'string') {
         return piece
       }
-      if (!Object.hasOwn(values, piece.name)) {
+      if (!hasOwn(values, piece.name)) {
         return `{${piece.name}}`
       }
       const value = values[piece.name]
